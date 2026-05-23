@@ -16,7 +16,7 @@ export default function HeroSection({ role, onRoleChange, heroToggleRef }) {
         <div className="bg-hero-gradient-extra" />
       </div>
 
-      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col items-center px-4 py-20 md:px-6 md:py-32">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col items-center px-4 py-20 md:px-6 md:py-32 xl:px-10">
         <div className="animate-slide-up relative z-10 flex w-full flex-col items-center gap-12 lg:flex-row lg:gap-20" style={{ animationDelay: '0.1s' }}>
           <div className="w-full lg:w-1/2">
             <div className="mb-10 flex items-center gap-3" ref={heroToggleRef}>
