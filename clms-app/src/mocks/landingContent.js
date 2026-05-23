@@ -102,6 +102,26 @@ export const trustCards = [
     metric: '23',
     metricLabel: 'Active Loans Tracked',
   },
+  {
+    id: 'australian-standard',
+    icon: 'solar:scale-linear',
+    title: 'Built to Australian Standard',
+    description:
+      'Authority lists export in AGLC format and case law comes straight from JADE. Submissions match how Australian courts expect to read them — no reformatting before a hearing.',
+    metricIcon: 'solar:document-text-linear',
+    metric: 'AGLC',
+    metricLabel: 'Citation Format Native',
+  },
+  {
+    id: 'role-based',
+    icon: 'solar:users-group-rounded-linear',
+    title: 'Role-Based Access',
+    description:
+      'Barristers search, borrow, and build authority lists. Clerks manage inventory, members, and approvals. Each role sees only what it needs, enforced at every action.',
+    metricIcon: 'solar:shield-user-linear',
+    metric: '2',
+    metricLabel: 'Roles, Cleanly Separated',
+  },
 ];
 
 export const reviewCards = {
