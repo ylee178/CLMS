@@ -11,7 +11,7 @@ import DashboardHero from '../../organisms/DashboardHero';
 import { useAppContext } from '../../../context/AppContext';
 import { getLoans } from '../../../services/loansService';
 import { getLists } from '../../../services/authorityListsService';
-import { lookupBookByTitle, getBorrowerName } from '../../../utils/bookLookup';
+import { lookupBookByTitle } from '../../../utils/bookLookup';
 
 const CARD_GRID = 'grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4';
 
@@ -82,12 +82,11 @@ export default function BarristerDashboardPage() {
         if (item.type !== 'book' || item.uncatalogued) return;
         const book = lookupBookByTitle(item.title);
         if (book && book.status === 'on-loan') {
-          const borrower = getBorrowerName(book.borrower);
           result.push({
             id: `onloan-${list.id}-${item.id}`,
             icon: 'solar:book-2-linear',
             kind: 'On loan',
-            message: `"${item.title}" is on loan${borrower ? ` to ${borrower}` : ''}${book.dueDate ? `, due ${book.dueDate}` : ''}`,
+            message: `"${item.title}" is on loan${book.dueDate ? `, due ${book.dueDate}` : ''}`,
             to: `/app/authorities?listId=${list.id}`,
           });
         }

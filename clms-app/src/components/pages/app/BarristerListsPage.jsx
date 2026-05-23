@@ -21,7 +21,7 @@ import SearchResultCard from '../../molecules/SearchResultCard';
 import FilterPillBar from '../../molecules/FilterPillBar';
 import AuthorityListCard from '../../molecules/AuthorityListCard';
 import { getCourtStructure, getCourtOptions, derivePart } from '../../../utils/courtStructures';
-import { lookupBookByTitle, getBorrowerName } from '../../../utils/bookLookup';
+import { lookupBookByTitle } from '../../../utils/bookLookup';
 import { formatLegislation, formatBook, generateAGLCPlainText } from '../../../utils/aglcFormatter';
 import { suggestedBarristerQueries } from '../../../mocks/barristerQueries';
 import { membersMock } from '../../../mocks/members';
@@ -140,11 +140,10 @@ function BookAvailability({ item }) {
     );
   }
 
-  const borrower = getBorrowerName(book.borrower);
   return (
     <span className="inline-flex items-center gap-1.5 rounded-md bg-warning/10 px-2 py-0.5 text-xs font-medium text-warning">
       <span className="inline-block h-1.5 w-1.5 rounded-full bg-warning" />
-      On Loan{borrower ? ` \u00b7 ${borrower}` : ''}{book.dueDate ? `, due ${book.dueDate}` : ''}
+      On Loan{book.dueDate ? `, due ${book.dueDate}` : ''}
     </span>
   );
 }

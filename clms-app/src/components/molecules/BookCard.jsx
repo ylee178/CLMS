@@ -31,6 +31,7 @@ export default function BookCard({
   onCatalogue,
   reminded = false,
   requesterName = null,
+  showBorrower = false,
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [confirmingCancelReturn, setConfirmingCancelReturn] = useState(false);
@@ -58,6 +59,17 @@ export default function BookCard({
     returnRequested ||
     (alreadyBorrowed && !onLoan)
   );
+  const hasAlreadyBorrowedActionRow = alreadyBorrowed
+    && !returnRequested
+    && !pendingLoan
+    && !hasApproveActions
+    && !hasRecallRequestActions
+    && !hasOverflowActions
+    && !hasRecallAndReturnActions
+    && !hasStandaloneMarkReturnedAction
+    && !hasLoanOutAction
+    && !hasStandaloneRemindAction
+    && !hasCatalogueAction;
 
   useEffect(() => {
     if (!menuOpen) return undefined;
@@ -137,7 +149,7 @@ export default function BookCard({
         </div>
 
         {/* Borrower (when on loan and visible) */}
-        {onLoan && book.borrower && !alreadyBorrowed && (
+        {showBorrower && onLoan && book.borrower && !alreadyBorrowed && (
           <p className="mt-1 truncate text-xs text-text-muted">
             Borrowed by {book.borrower}
           </p>
@@ -180,8 +192,26 @@ export default function BookCard({
 
         {/* Action */}
         {hasAnyAction && (
-          <div className="mt-auto flex items-stretch gap-2 pt-3">
-            {hasApproveActions ? (
+          hasAlreadyBorrowedActionRow ? (
+            onAddToList ? (
+              <div className="mt-auto flex items-stretch gap-2 pt-3">
+                <div className="w-full">
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    onClick={onAddToList}
+                    title="Add to authority list"
+                    aria-label="Add to authority list"
+                    className="w-full text-xs"
+                  >
+                    + List
+                  </Button>
+                </div>
+              </div>
+            ) : null
+          ) : (
+            <div className="mt-auto flex items-stretch gap-2 pt-3">
+              {hasApproveActions ? (
               <>
                 <div className="flex-1 basis-0 min-w-0">
                   <Button
@@ -344,16 +374,52 @@ export default function BookCard({
                   Library
                 </Button>
               </div>
-            ) : (
-              <>
-                <div className="flex-1 basis-0 min-w-0">
-                  {onLoan ? (
-                    returnRequested ? (
+              ) : (
+                <>
+                  <div className="flex-1 basis-0 min-w-0">
+                    {onLoan ? (
+                      returnRequested ? (
+                        <Button
+                          size="sm"
+                          variant="warning"
+                          onClick={() => {
+                            if (onCancelReturn) setConfirmingCancelReturn(true);
+                          }}
+                          className="w-full text-xs"
+                        >
+                          <Icon name="solar:hourglass-linear" size={14} />
+                          Requested
+                        </Button>
+                      ) : alreadyBorrowed ? (
+                        <div className="flex w-full items-center">
+                          <span className="inline-flex items-center gap-1 rounded-md bg-info/10 px-2 py-0.5 text-xs font-medium text-info">
+                            <Icon name="solar:check-circle-linear" size={12} />
+                            Borrowed
+                          </span>
+                        </div>
+                      ) : onRequestReturn ? (
+                        <Button
+                          size="sm"
+                          variant="recall"
+                          onClick={() => onRequestReturn(book.id)}
+                          className="w-full text-xs"
+                        >
+                          Request
+                        </Button>
+                      ) : (
+                        <div className="flex w-full items-center">
+                          <span className="inline-flex items-center gap-1 rounded-md bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-700">
+                            <Icon name="solar:clock-circle-linear" size={12} />
+                            On Loan
+                          </span>
+                        </div>
+                      )
+                    ) : pendingLoan ? (
                       <Button
                         size="sm"
                         variant="warning"
                         onClick={() => {
-                          if (onCancelReturn) setConfirmingCancelReturn(true);
+                          if (onCancel) setConfirmingCancelLoan(true);
                         }}
                         className="w-full text-xs"
                       >
@@ -367,71 +433,36 @@ export default function BookCard({
                           Borrowed
                         </span>
                       </div>
-                    ) : onRequestReturn ? (
+                    ) : (
                       <Button
                         size="sm"
                         variant="recall"
-                        onClick={() => onRequestReturn(book.id)}
+                        onClick={() => onRequest(book.id)}
+                        disabled={requesting}
                         className="w-full text-xs"
                       >
                         Request
                       </Button>
-                    ) : (
-                      <div className="flex w-full items-center">
-                        <span className="inline-flex items-center gap-1 rounded-md bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-700">
-                          <Icon name="solar:clock-circle-linear" size={12} />
-                          On Loan
-                        </span>
-                      </div>
-                    )
-                  ) : pendingLoan ? (
-                    <Button
-                      size="sm"
-                      variant="warning"
-                      onClick={() => {
-                        if (onCancel) setConfirmingCancelLoan(true);
-                      }}
-                      className="w-full text-xs"
-                    >
-                      <Icon name="solar:hourglass-linear" size={14} />
-                      Requested
-                    </Button>
-                  ) : alreadyBorrowed ? (
-                    <div className="flex w-full items-center">
-                      <span className="inline-flex items-center gap-1 rounded-md bg-info/10 px-2 py-0.5 text-xs font-medium text-info">
-                        <Icon name="solar:check-circle-linear" size={12} />
-                        Borrowed
-                      </span>
-                    </div>
-                  ) : (
-                    <Button
-                      size="sm"
-                      variant="recall"
-                      onClick={() => onRequest(book.id)}
-                      disabled={requesting}
-                      className="w-full text-xs"
-                    >
-                      Request
-                    </Button>
-                  )}
-                </div>
-                {onAddToList && (
-                  <div className="flex-1 basis-0 min-w-0">
-                    <Button
-                      size="sm"
-                      variant="secondary"
-                      onClick={onAddToList}
-                      title="Add to authority list"
-                      aria-label="Add to authority list"
-                      className="w-full text-xs"
-                    >
-                      + List
-                    </Button>
+                    )}
                   </div>
-                )}
-              </>
-            )}
-          </div>
+                  {onAddToList && (
+                    <div className="flex-1 basis-0 min-w-0">
+                      <Button
+                        size="sm"
+                        variant="secondary"
+                        onClick={onAddToList}
+                        title="Add to authority list"
+                        aria-label="Add to authority list"
+                        className="w-full text-xs"
+                      >
+                        + List
+                      </Button>
+                    </div>
+                  )}
+                </>
+              )}
+            </div>
+          )
         )}
       </div>
       {confirmingCancelReturn && (

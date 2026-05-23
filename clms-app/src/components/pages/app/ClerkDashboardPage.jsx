@@ -261,6 +261,7 @@ export default function ClerkDashboardPage() {
                   onDeny={item.onDeny}
                   onRemind={item.onRemind}
                   onCatalogue={item.onCatalogue}
+                  showBorrower
                 />
               ))}
             </div>

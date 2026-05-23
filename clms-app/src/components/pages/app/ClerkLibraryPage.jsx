@@ -783,6 +783,7 @@ export default function ClerkLibraryPage() {
                     onLoan={row.book.status === 'on-loan'}
                     overdue={row.loan?.status === 'overdue' || isOverdue(row.book)}
                     extended={isBookExtended(row.book)}
+                    showBorrower
                     {...(tab === 'requests'
                       ? {
                           pendingLoan: row.type === 'loan-request',
